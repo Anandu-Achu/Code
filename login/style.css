@@ -1,0 +1,100 @@
+:root{
+  --bg:#12131c;
+  --bg-panel:#191b28;
+  --bg-elevated:#20222f;
+  --border:#2a2d3f;
+  --text:#e7e7f2;
+  --text-dim:#9498b3;
+  --text-faint:#5c6079;
+  --pink:#ff6b9d;
+  --amber:#f2c94c;
+  --teal:#4fd1c5;
+  --violet:#8b8fd8;
+  --radius:12px;
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:var(--bg); color:var(--text); font-family:var(--font-body); height:100vh; overflow:hidden;}
+a{color:inherit;}
+h1,h2{font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em;}
+
+.split{display:grid; grid-template-columns:1.1fr 1fr; height:100vh;}
+
+/* LEFT */
+.brand-panel{
+  background:
+    radial-gradient(circle at 15% 85%, rgba(255,107,157,.10), transparent 45%),
+    radial-gradient(circle at 80% 15%, rgba(79,209,197,.10), transparent 45%),
+    var(--bg-panel);
+  border-right:1px solid var(--border);
+  padding:48px;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:600; font-size:18px; text-decoration:none;}
+.logo-glyph{color:var(--teal); font-family:var(--font-mono);}
+
+.brand-copy h1{font-size:36px; line-height:1.15; margin-bottom:16px;}
+.brand-copy p{color:var(--text-dim); font-size:15px; max-width:400px;}
+
+.terminal{
+  background:var(--bg); border:1px solid var(--border); border-radius:var(--radius);
+  overflow:hidden; max-width:460px;
+}
+.terminal-bar{display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--border); background:var(--bg-elevated);}
+.terminal-bar i{width:9px; height:9px; border-radius:50%; background:#3a3d52; display:block;}
+.terminal-title{font-family:var(--font-mono); font-size:11px; color:var(--text-faint); margin-left:6px;}
+.terminal-body{padding:16px; font-family:var(--font-mono); font-size:12.5px; color:var(--teal); min-height:110px;}
+.terminal-body .line{margin-bottom:6px; color:var(--text-dim);}
+.terminal-body .ok{color:var(--teal);}
+.terminal-body .warn{color:var(--amber);}
+
+.brand-footer{color:var(--text-faint); font-size:12px; font-family:var(--font-mono);}
+
+/* RIGHT */
+.form-panel{display:flex; align-items:center; justify-content:center; padding:48px;}
+.form-card{width:100%; max-width:380px;}
+.form-card h2{font-size:28px; margin-bottom:8px;}
+.form-sub{color:var(--text-dim); font-size:14px; margin-bottom:32px;}
+.form-sub a{color:var(--teal); text-decoration:none;}
+
+label{display:block; font-size:13px; color:var(--text-dim); margin-bottom:6px; margin-top:16px;}
+label:first-of-type{margin-top:0;}
+input[type="email"], input[type="password"]{
+  width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--border);
+  background:var(--bg-panel); color:var(--text); font-family:var(--font-body); font-size:14px;
+  outline:none; transition:border-color .2s;
+}
+input:focus{border-color:var(--teal);}
+
+.form-row{display:flex; align-items:center; justify-content:space-between; margin:20px 0 24px;}
+.checkbox{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-dim); margin:0;}
+.checkbox input{accent-color:var(--teal);}
+.link-muted{font-size:13px; color:var(--text-faint); text-decoration:none;}
+.link-muted:hover{color:var(--text-dim);}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:12px 18px; border-radius:8px; font-size:14px; font-weight:500;
+  font-family:var(--font-body); cursor:pointer; border:1px solid transparent;
+  transition:transform .15s ease, background .2s, border-color .2s;
+}
+.btn:active{transform:scale(.98);}
+.btn-block{width:100%;}
+.btn-primary{background:var(--teal); color:#0c1420;}
+.btn-primary:hover{background:#66ddd2;}
+.btn-primary:disabled{opacity:.6; cursor:default;}
+.btn-ghost{border-color:var(--border); color:var(--text); background:transparent;}
+.btn-ghost:hover{border-color:var(--text-faint);}
+
+.divider{display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--text-faint); font-size:12px;}
+.divider::before, .divider::after{content:""; flex:1; height:1px; background:var(--border);}
+
+.back-link{display:block; text-align:center; margin-top:28px; font-size:13px; color:var(--text-faint); text-decoration:none;}
+.back-link:hover{color:var(--text-dim);}
+
+@media (max-width:800px){
+  .split{grid-template-columns:1fr;}
+  .brand-panel{display:none;}
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — CodeSphere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../landing/index.html" class="logo"><span class="logo-glyph">&lt;/&gt;</span>CodeSphere</a>
+      <span class="divider-v"></span>
+      <button class="project-picker">
+        realtime-editor <span class="chev">▾</span>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <span class="dot-live"></span> Connected · main branch
+    </div>
+
+    <div class="topbar-right">
+      <div class="avatar-stack" title="Active collaborators">
+        <span class="avatar" style="background:var(--teal)">JJ</span>
+        <span class="avatar" style="background:var(--amber)">AA</span>
+        <span class="avatar" style="background:var(--pink)">AW</span>
+      </div>
+      <button class="icon-btn" id="run-btn">▶ Run</button>
+      <button class="icon-btn" id="logout-btn">Sign out</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <p class="sidebar-label">Explorer</p>
+        <ul class="file-tree" id="file-tree">
+          <li class="folder open">📁 realtime-editor
+            <ul>
+              <li class="folder open">📁 backend
+                <ul>
+                  <li class="file"><span class="fdot" style="background:var(--amber)"></span>consumers.py</li>
+                  <li class="file"><span class="fdot" style="background:var(--amber)"></span>models.py</li>
+                  <li class="file active"><span class="fdot" style="background:var(--amber)"></span>session.py</li>
+                </ul>
+              </li>
+              <li class="folder open">📁 frontend
+                <ul>
+                  <li class="file"><span class="fdot" style="background:var(--teal)"></span>Editor.jsx</li>
+                  <li class="file"><span class="fdot" style="background:var(--teal)"></span>Sidebar.jsx</li>
+                </ul>
+              </li>
+              <li class="file"><span class="fdot" style="background:var(--violet)"></span>README.md</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">Recent projects</p>
+        <ul class="recent-list">
+          <li>realtime-editor <span class="muted">now</span></li>
+          <li>portfolio-site <span class="muted">2d</span></li>
+          <li>ds-algo-practice <span class="muted">6d</span></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- EDITOR -->
+    <main class="editor-area">
+      <div class="editor-tabs">
+        <span class="tab active">session.py <i class="tab-dot"></i></span>
+        <span class="tab">consumers.py</span>
+        <span class="tab">+ </span>
+      </div>
+
+      <div class="editor-surface">
+        <div class="gutter" id="gutter"></div>
+        <pre class="code" id="code-block"><span class="kw">class</span> <span class="fn">Session</span>:
+    <span class="cm"># tracks a single collaborative file</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, project_id):
+        self.project_id = project_id
+        self.buffer = <span class="str">""</span>
+        self.collaborators = []
+
+    <span class="kw">def</span> <span class="fn">apply_delta</span>(self, delta, user):
+        self.buffer = merge(self.buffer, delta)
+        self.<span class="fn">broadcast</span>(user, delta)
+        <span class="kw">return</span> self.buffer</pre>
+        <div class="remote-cursor cursor-amber" style="top:118px; left:180px;">
+          <span class="caret"></span><span class="tag">Aisha</span>
+        </div>
+      </div>
+
+      <div class="console" id="console">
+        <div class="console-bar">
+          <span>Output</span>
+          <button class="console-clear" id="clear-console">Clear</button>
+        </div>
+        <div class="console-body" id="console-body">
+          <div class="line muted">Run to see output here.</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+      <p class="sidebar-label">Collaborators</p>
+      <ul class="collab-list">
+        <li><span class="avatar sm" style="background:var(--teal)">JJ</span> Jenish <span class="status-dot"></span></li>
+        <li><span class="avatar sm" style="background:var(--amber)">AA</span> Anandu <span class="status-dot"></span></li>
+        <li><span class="avatar sm" style="background:var(--pink)">AW</span> Arun <span class="status-dot"></span></li>
+      </ul>
+
+      <p class="sidebar-label" style="margin-top:28px;">Version history</p>
+      <ul class="history-list">
+        <li><span>Auto-save</span><span class="muted">2 min ago</span></li>
+        <li><span>Auto-save</span><span class="muted">14 min ago</span></li>
+        <li><span>Manual snapshot</span><span class="muted">1 hr ago</span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- STATUS BAR -->
+  <footer class="statusbar">
+    <span><span class="dot-live"></span> WS connected</span>
+    <span>main</span>
+    <span>Python</span>
+    <span id="cursor-pos">Ln 9, Col 26</span>
+    <span class="spacer"></span>
+    <span>Auto-save on</span>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeSphere — Code together, in real time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header class="nav">
+  <a href="index.html" class="logo"><span class="logo-glyph">&lt;/&gt;</span>CodeSphere</a>
+  <nav class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#roadmap">Roadmap</a>
+  </nav>
+  <div class="nav-cta">
+    <a href="../login/index.html" class="btn btn-ghost">Sign in</a>
+    <a href="../login/index.html" class="btn btn-primary">Get started</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">// real-time collaborative code editor</p>
+      <h1>Code together.<br>In the same line,<br><span class="hl">at the same time.</span></h1>
+      <p class="hero-sub">CodeSphere brings a VS&nbsp;Code-grade editor to any browser — write, run, and pair-program on the same file with your whole team, live.</p>
+      <div class="hero-actions">
+        <a href="../login/index.html" class="btn btn-primary btn-lg">Start coding — it's free</a>
+        <a href="#features" class="btn btn-text">See what it does ↓</a>
+      </div>
+      <div class="hero-meta">
+        <span><strong>Django Channels</strong> WebSockets</span>
+        <span><strong>Monaco</strong> editor core</span>
+        <span><strong>Isolated</strong> execution</span>
+      </div>
+    </div>
+
+    <div class="hero-editor" aria-hidden="true">
+      <div class="editor-chrome">
+        <div class="editor-dots"><i></i><i></i><i></i></div>
+        <div class="editor-tabs">
+          <span class="tab active">session.py</span>
+          <span class="tab">utils.py</span>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="gutter" id="gutter"></div>
+        <pre class="code" id="code-target"></pre>
+        <div class="remote-cursor cursor-amber" style="top:64px;" id="cursor-1">
+          <span class="caret"></span><span class="tag">Aisha</span>
+        </div>
+        <div class="remote-cursor cursor-pink" style="top:132px;" id="cursor-2">
+          <span class="caret"></span><span class="tag">Leo</span>
+        </div>
+      </div>
+      <div class="editor-status">
+        <span class="dot-live"></span> 3 collaborators connected · main
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-eyebrow">Introduction</p>
+    <h2>One tab. Every collaborator.</h2>
+    <p class="section-sub">CodeSphere pairs a React + Monaco frontend with a Django backend and WebSocket sync, so a change on one screen appears on every screen — instantly.</p>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-icon" style="color:var(--teal)">⇄</span>
+        <h3>Live collaboration</h3>
+        <p>Multiple users edit one file with instant synchronization over WebSockets — no refresh, no conflicts.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" style="color:var(--pink)">◐</span>
+        <h3>Secure execution</h3>
+        <p>Code runs inside isolated environments. Output and errors stream back safely, sandboxed from the host.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" style="color:var(--amber)">⌘</span>
+        <h3>VS Code experience</h3>
+        <p>Syntax highlighting, auto-completion, tabs, and themes — powered by the Monaco editor core.</p>
+      </article>
+    </div>
+
+    <ul class="scope-list">
+      <li>Register and log in securely</li>
+      <li>Create and manage coding projects</li>
+      <li>Create, rename &amp; delete files</li>
+      <li>Collaborate with multiple users simultaneously</li>
+      <li>Execute source code securely</li>
+      <li>Auto-save, with full version history</li>
+    </ul>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="architecture" id="architecture">
+    <p class="section-eyebrow">Architecture</p>
+    <h2>Eight modules, one platform</h2>
+    <div class="module-grid">
+      <div class="module">Authentication</div>
+      <div class="module">Project management</div>
+      <div class="module">File management</div>
+      <div class="module">Code editor</div>
+      <div class="module">Collaboration</div>
+      <div class="module">Code execution</div>
+      <div class="module">Version control</div>
+      <div class="module">Dashboard</div>
+    </div>
+
+    <div class="stack">
+      <div class="stack-col">
+        <h4>Frontend</h4>
+        <p>React.js · Monaco Editor · HTML5 / CSS3 · JavaScript (ES6+)</p>
+      </div>
+      <div class="stack-col">
+        <h4>Backend</h4>
+        <p>Python 3.12+ · Django · Django REST Framework · Django Channels</p>
+      </div>
+      <div class="stack-col">
+        <h4>Database</h4>
+        <p>MySQL</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="roadmap" id="roadmap">
+    <p class="section-eyebrow">Roadmap</p>
+    <h2>What's next</h2>
+    <div class="chip-row">
+      <span class="chip">Voice &amp; video conferencing</span>
+      <span class="chip">AI code completion</span>
+      <span class="chip">AI bug detection</span>
+      <span class="chip">GitHub integration</span>
+      <span class="chip">Docker-based execution</span>
+      <span class="chip">Cloud deployment (AWS)</span>
+      <span class="chip">Live interview mode</span>
+      <span class="chip">Screen sharing</span>
+      <span class="chip">Mobile application</span>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2>Open an editor. Send the link.<br>Start building — together.</h2>
+    <a href="../login/index.html" class="btn btn-primary btn-lg">Get started free</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-logo"><span class="logo-glyph">&lt;/&gt;</span>CodeSphere</div>
+  <p>Team 10 — Arun S Warrier · Anandu Ajeesh · Jenish Jeorge</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
